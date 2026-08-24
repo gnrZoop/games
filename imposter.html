@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impostor - සත්තු ගේම</title>
+    <link rel="stylesheet" href="imposter.style.css">
+    <style>
+        /* ===== අලුතෙන් එකතු කළ CSS (හිමිකම් සහ මෙනු බොත්තමට පමණක් අදාළ) ===== */
+        
+        /* Header එකේ මෙනු බොත්තම සඳහා */
+        #menuBtn {
+            background: #4a6fa5;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-right: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+        #menuBtn:hover {
+            background: #5f8bc9;
+            transform: scale(1.05);
+        }
+        #menuBtn:active {
+            transform: scale(0.95);
+        }
+
+        /* Header buttons container */
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* හිමිකම් ප්‍රකාශනය සඳහා footer */
+        .footer-copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 18px;
+            border-top: 1px solid #3d4a5e;
+            font-size: 13px;
+            color: #8a9bb0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            background: transparent;
+        }
+        .footer-copyright a {
+            text-decoration: none;
+            color: #8ab0e0;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .footer-copyright a:hover {
+            color: #b5d4f5;
+            text-decoration: underline;
+        }
+        .footer-copyright .copy-line {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px 16px;
+            font-size: 13px;
+        }
+        .footer-copyright .copy-line span {
+            background: #1a1f2b;
+            padding: 2px 14px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        /* Responsive - mobile view */
+        @media (max-width: 600px) {
+            .header-buttons {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            #menuBtn {
+                padding: 6px 14px;
+                font-size: 13px;
+            }
+            .footer-copyright .copy-line {
+                flex-direction: column;
+                gap: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Header with Home Button and Menu Button -->
+        <div id="header">
+            <h1>🎭 Impostor - සත්තු ගේම</h1>
+            <div class="header-buttons">
+                <button onclick="goToMenu()" id="menuBtn">📋 මෙනු</button>
+                <button onclick="goHome()" id="homeBtn">🏠 Home</button>
+            </div>
+        </div>
+
+        <!-- Step 1: Player Count -->
+        <div id="step1">
+            <h2>📊 කීදෙනෙක් සෙල්ලම් කරනවාද?</h2>
+            <input type="number" id="playerCount" min="3" max="20" value="3">
+            <button onclick="goToStep2()">✅ ඊළඟට</button>
+        </div>
+
+        <!-- Step 2: Names -->
+        <div id="step2" style="display:none;">
+            <h2>✏️ සෙල්ලම්කාරයන්ගේ නම් ඇතුළත් කරන්න</h2>
+            <div id="nameInputs"></div>
+            <button onclick="startGame()">🎮 සෙල්ලම ආරම්භ කරන්න</button>
+        </div>
+
+        <!-- Step 3: Game -->
+        <div id="step3" style="display:none;">
+            <h2>👥 සෙල්ලම්කාරයෝ</h2>
+            <div id="playerList"></div>
+            <div id="animalDisplay" style="margin-top:20px;"></div>
+            <div id="hintDisplay" style="margin-top:20px; font-size:24px; font-weight:bold;"></div>
+            <div id="gameStatus" style="margin-top:20px;"></div>
+            
+            <!-- Vote Button -->
+            <div id="voteBtnContainer" style="display:none; margin-top:20px;">
+                <button onclick="startVoting()">🗳️ ඡන්දය දෙන්න</button>
+            </div>
+            
+            <!-- Reset Animal Button (appears after all viewed) -->
+            <div id="resetAnimalBtnContainer" style="display:none; margin-top:20px;">
+                <button onclick="resetForNewRound()">🔄 සතා වෙනස් කරන්න</button>
+            </div>
+            
+            <!-- Reset Game Button - calls resetForNewRound() -->
+            <div style="margin-top:20px;">
+                <button onclick="resetForNewRound()" style="background:#e94560; color:white;">🔄 නැවත ආරම්භ කරන්න</button>
+            </div>
+        </div>
+
+        <!-- ===== අලුතෙන් එකතු කළ හිමිකම් ප්‍රකාශනය ===== -->
+        <div class="footer-copyright">
+            <div class="copy-line">
+                <span>Web game | <span id="year-display">2026</span></span>
+                <span>
+                    <a href="https://github.com/gnrzoop" target="_blank">
+                        © <span id="copy-year">2026</span> gnrzoop | GitHub
+                    </a>
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup Modal -->
+    <div id="popup" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePopup()">&times;</span>
+            <div id="popupContent"></div>
+        </div>
+    </div>
+
+    <!-- Vote Modal -->
+    <div id="voteModal" class="modal">
+        <div class="modal-content" style="max-width:500px;">
+            <span class="close" onclick="closeVoteModal()">&times;</span>
+            <h2 style="color:#f5a623; margin-bottom:20px;">🗳️ රහස් ඡන්දය</h2>
+            <p id="voterName" style="margin-bottom:20px; font-size:20px;"></p>
+            <div id="voteOptions"></div>
+            <button onclick="submitVote()" style="margin-top:20px; background:#4fc3f7; color:#1a1a2e;">✅ ඡන්දය තහවුරු කරන්න</button>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="resultModal" class="modal">
+        <div class="modal-content" style="max-width:500px;">
+            <h2 id="resultTitle" style="margin-bottom:20px;"></h2>
+            <div id="resultContent"></div>
+            <button onclick="closeResultModal()" style="margin-top:20px;">👍 හරි</button>
+        </div>
+    </div>
+
+    <script src="imposter.script.js"></script>
+    <script>
+        // ===== අලුතෙන් එකතු කළ JavaScript (මෙනු බොත්තම සහ වසර යාවත්කාලීන කිරීම පමණි) =====
+        
+        // මෙනු බොත්තම ක්ලික් කිරීම - index.html වෙත යොමු කරයි
+        function goToMenu() {
+            window.location.href = 'index.html';
+        }
+
+        // වසර ස්වයංක්‍රීයව යාවත්කාලීන කිරීම
+        document.addEventListener('DOMContentLoaded', function() {
+            const yearSpans = document.querySelectorAll('#year-display, #copy-year');
+            const currentYear = new Date().getFullYear();
+            
+            yearSpans.forEach(function(span) {
+                if (span) {
+                    span.textContent = currentYear;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

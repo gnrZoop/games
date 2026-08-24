@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoop Game - Web Game</title>
+    <!-- CSS file එක link කරමු -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+        <!-- Steam-style Header -->
+        <header class="header">
+            <div class="logo-area">
+                <div class="logo-icon">🎮</div>
+                <div class="logo-text">WebGame</div>
+            </div>
+            <div class="user-area">
+                <div class="user-avatar">G</div>
+                <span class="user-name">gnrzoop</span>
+                <span class="user-badge">ඔන්ලයින්</span>
+            </div>
+        </header>
+
+        <!-- Imposter Game පමණක් ඇතුළත් කළ කොටස -->
+        <section class="games-section">
+            <div class="section-title">
+                🕹️ වෙබ් ක්‍රීඩා
+                <span>1 ක්‍රීඩාව</span>
+            </div>
+            <div class="game-grid">
+                <!-- එකම ක්‍රීඩාව - Imposter (ක්ලික් කිරීමෙන් imposter.html වෙත යයි) -->
+                <div class="game-card" id="imposterCard">
+                    <div class="game-thumb">
+                        <!-- සත්ව නිරූපණය (Fox) -->
+                        🦊
+                        <small>ජනප්‍රිය</small>
+                    </div>
+                    <div class="game-info">
+                        <div class="game-name">Imposter</div>
+                        <div class="game-desc">
+                            <span>හඳුනාගැනීමේ ක්‍රීඩාව</span>
+                            <span class="game-status">ක්‍රීඩා කරන්න</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ප්‍රකාශන හිමිකම් පාදකය -->
+        <footer class="footer">
+            <div class="copy-line">
+                <span>Web game | <span id="year-display">2026</span></span>
+                <span>
+                    <a href="https://github.com/gnrzoop" target="_blank">
+                        © <span id="copy-year">2026</span> gnrzoop | GitHub
+                    </a>
+                </span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript file එක link කරමු -->
+    <script src="script.js"></script>
+</body>
+</html>
