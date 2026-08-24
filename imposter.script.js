@@ -274,7 +274,7 @@ function renderPlayers() {
     } else if (activeCount === 0) {
         document.getElementById('gameStatus').innerHTML = '😵 සියලුම ක්‍රීඩකයන් ඉවත් වී ඇත!';
     } else if (activeCount <= 2 && !gameOver) {
-        document.getElementById('gameStatus').innerHTML = '⚠️ ක්‍රීඩකයන් 2 දෙනෙක් පමණයි! ඡන්ද අවස්ථා නැත. "නැවත ආරම්භ කරන්න" ඔබන්න.';
+        document.getElementById('gameStatus').innerHTML = '⚠️ Imposter සොයාගැනීමට නොහැකී උනා. Imposter දිනුම්';
         document.getElementById('voteBtnContainer').style.display = 'none';
     }
 }
@@ -532,7 +532,9 @@ function calculateVotes() {
                 gameOver = true;
                 title.textContent = '🤝 සෙල්ලම සමානයි! (Tie)';
                 title.style.color = '#f5a623';
-                resultHtml += `<div style="font-size:24px; color:#f5a623;">😐 ක්‍රීඩකයන් 2 දෙනෙක් පමණයි! ඡන්ද අවස්ථා නැත.</div>`;
+                resultHtml += `<div style="font-size:24px; color:#f5a623;">😐 Imposter සොයාගැනීමට නොහැකී උනා. Imposter දිනුම්.</div>`;
+                resultHtml += `<div style="font-size:20px; margin-top:10px;">🎭 Impostor: ${players[impostorIndex].name}</div>`;
+            gameOver = true;
                 document.getElementById('voteBtnContainer').style.display = 'none';
                 document.getElementById('resetAnimalBtnContainer').style.display = 'none';
                 votingInProgress = false;
