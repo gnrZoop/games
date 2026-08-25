@@ -547,7 +547,7 @@ function calculateVotes() {
                     resetForNewVotingRound();
                     closeResultModal();
                     closeVoteModal();
-                }, 3000);
+                }, 600000);
             }
         }
     } else {
@@ -562,7 +562,7 @@ function calculateVotes() {
                 resetForNewVotingRound();
                 closeResultModal();
                 closeVoteModal();
-            }, 3000);
+            }, 600000);
         } else {
             gameOver = true;
             title.textContent = '🤝 සෙල්ලම සමානයි! (Tie)';
