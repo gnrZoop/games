@@ -4,15 +4,21 @@
     padding: 0;
     box-sizing: border-box;
     font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    background-color: #1b1f27;
+    color: #e5e5e5;
+    min-height: 100vh;
+    overflow-x: hidden;
+    touch-action: manipulation;
 }
 
 body {
-    background-color: #1b1f27;
-    color: #e5e5e5;
     display: flex;
     justify-content: center;
     padding: 20px 10px;
-    min-height: 100vh;
 }
 
 .container {
@@ -20,7 +26,7 @@ body {
     width: 100%;
     background-color: #2a2f3a;
     border-radius: 12px;
-    padding: 25px 30px 30px;
+    padding: 22px 24px 26px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     transition: all 0.2s ease;
 }
@@ -32,32 +38,33 @@ body {
     justify-content: space-between;
     align-items: center;
     border-bottom: 2px solid #3d4453;
-    padding-bottom: 15px;
-    margin-bottom: 25px;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    gap: 10px;
 }
 
 .logo-area {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 .logo-icon {
     background-color: #4b5b7a;
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
+    font-size: 22px;
     font-weight: bold;
     color: #c7d5e0;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
 .logo-text {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 700;
     background: linear-gradient(135deg, #88b0e0, #b0d0f0);
     -webkit-background-clip: text;
@@ -68,34 +75,35 @@ body {
 .user-area {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 12px;
     background-color: #1f232e;
-    padding: 8px 18px 8px 14px;
+    padding: 6px 14px 6px 10px;
     border-radius: 40px;
     box-shadow: inset 0 0 5px #0b0d11;
 }
 
 .user-avatar {
     background-color: #4a5b79;
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: bold;
+    font-size: 13px;
     color: white;
 }
 
 .user-name {
     font-weight: 500;
     color: #c7d5e0;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .user-badge {
     background-color: #5c7c9c;
-    padding: 2px 12px;
+    padding: 2px 10px;
     border-radius: 30px;
     font-size: 11px;
     font-weight: 600;
@@ -103,35 +111,36 @@ body {
     letter-spacing: 0.3px;
 }
 
-/* ප්‍රධාන කොටස - තනි ක්‍රීඩාව */
+/* ප්‍රධාන කොටස */
 .games-section {
-    margin-bottom: 30px;
+    margin-bottom: 24px;
 }
 
 .section-title {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 600;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     color: #e5eef7;
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 10px;
 }
 
 .section-title span {
     background-color: #3d4a5e;
-    padding: 0 12px;
+    padding: 3px 12px;
     border-radius: 40px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 400;
     color: #bcc8d6;
 }
 
+/* කොටු පොඩි කර 2-column grid එකකට සැකසීම */
 .game-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 25px;
-    max-width: 400px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
     margin: 0 auto;
 }
 
@@ -143,63 +152,85 @@ body {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
     cursor: pointer;
     border-bottom: 3px solid #6f4f8c;
+    display: flex;
+    flex-direction: column;
 }
 
 .game-card:hover {
-    transform: scale(1.03);
+    transform: translateY(-2px);
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.7);
     border-bottom-color: #9b7bbf;
 }
 
 .game-thumb {
     background: linear-gradient(145deg, #2d3545, #1a1f2b);
-    height: 200px;
+    height: 115px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 80px;
-    font-weight: bold;
     color: #9bb4d4;
-    letter-spacing: 2px;
     position: relative;
+    overflow: hidden;
+}
+
+.thumb-emoji {
+    font-size: 46px;
+    line-height: 1;
+}
+
+.thumb-badge {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1b1f27;
+    background: #edc22e;
+    padding: 5px 12px;
+    border-radius: 8px;
+    letter-spacing: 1px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
 }
 
 .game-thumb small {
     position: absolute;
-    bottom: 12px;
-    right: 16px;
+    bottom: 8px;
+    right: 8px;
     background: #1e242f;
-    padding: 4px 14px;
+    padding: 2px 9px;
     border-radius: 30px;
-    font-size: 12px;
+    font-size: 10px;
     color: #a3b9d4;
     font-weight: 500;
 }
 
 .game-info {
-    padding: 16px 18px 18px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    gap: 8px;
 }
 
 .game-name {
     font-weight: 600;
-    font-size: 20px;
+    font-size: 15px;
     color: #eaf0f8;
-    margin-bottom: 6px;
+    line-height: 1.25;
 }
 
 .game-desc {
-    font-size: 14px;
+    font-size: 12px;
     color: #9badc5;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
 }
 
 .game-status {
     background-color: #3d5a3a;
-    padding: 4px 16px;
+    padding: 3px 11px;
     border-radius: 40px;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 500;
     color: #c7f0c0;
 }
@@ -207,10 +238,10 @@ body {
 /* ප්‍රකාශන හිමිකම් පාදකය */
 .footer {
     text-align: center;
-    margin-top: 30px;
-    padding-top: 20px;
+    margin-top: 24px;
+    padding-top: 16px;
     border-top: 1px solid #3b4353;
-    font-size: 14px;
+    font-size: 13px;
     color: #9aabbe;
     display: flex;
     flex-direction: column;
@@ -237,21 +268,40 @@ body {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 6px 18px;
-    font-size: 14px;
+    gap: 6px 14px;
+    font-size: 13px;
 }
 
 .footer .copy-line span {
     background-color: #1f2533;
-    padding: 2px 12px;
+    padding: 3px 12px;
     border-radius: 30px;
 }
 
 /* responsive */
 @media (max-width: 650px) {
-    .container { padding: 16px; }
-    .header { flex-direction: column; align-items: start; gap: 12px; }
-    .user-area { align-self: flex-start; }
-    .game-grid { max-width: 100%; }
-    .game-thumb { height: 160px; font-size: 60px; }
-}
+    body {
+        padding: 12px 8px;
+    }
+    .container {
+        padding: 16px;
+    }
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .user-area {
+        align-self: flex-start;
+    }
+    .game-thumb {
+        height: 100px;
+    }
+    .thumb-emoji {
+        font-size: 38px;
+    }
+    .thumb-badge {
+        font-size: 18px;
+        padding: 4px 10px;
+    }
+    }
