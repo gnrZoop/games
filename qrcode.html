@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>QR Code Generator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background: #0b1120;
+      color: #f8fafc;
+      touch-action: manipulation;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 18px;
+      padding: 20px 20px 16px 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 92px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #263244;
+      background: #0b1120;
+      color: #f8fafc;
+      font-size: 16px;
+      line-height: 1.4;
+      resize: none;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+
+    .btns {
+      display: grid;
+      grid-template-columns: 1.3fr 1.3fr 0.8fr;
+      gap: 8px;
+    }
+
+    button {
+      height: 44px;
+      border: none;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: opacity 0.15s ease, transform 0.08s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .gen-btn {
+      background: #38bdf8;
+      color: #06131f;
+    }
+
+    .dl-btn {
+      background: #22c55e;
+      color: #052210;
+    }
+
+    .clr-btn {
+      background: #1f2937;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .preview-wrap {
+      margin-top: 18px;
+      width: 100%;
+      height: 248px;
+      background: #ffffff;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .preview-wrap img {
+      width: 216px;
+      height: 216px;
+      object-fit: contain;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .placeholder {
+      color: #64748b;
+      font-size: 14px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .status {
+      margin-top: 10px;
+      min-height: 18px;
+      font-size: 12px;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    .footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #1f2937;
+      text-align: center;
+    }
+
+    .footer a {
+      color: #64748b;
+      font-size: 12px;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer a:hover,
+    .footer a:active {
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="header">
+      <h1>QR Code Generator</h1>
+      <span class="badge">HD 1024px PNG</span>
+    </div>
+
+    <textarea
+      id="inputText"
+      placeholder="URL එකක් හෝ Text එකක් මෙහි ලියන්න..."
+      autocapitalize="off"
+      autocomplete="off"
+      autocorrect="off"
+      spellcheck="false"
+    ></textarea>
+
+    <div class="btns">
+      <button type="button" class="gen-btn" id="genBtn" onclick="generateQR()">Generate</button>
+      <button type="button" class="dl-btn" id="dlBtn" onclick="downloadHighResQR()" disabled>Download</button>
+      <button type="button" class="clr-btn" id="clrBtn" onclick="clearAll()">Clear</button>
+    </div>
+
+    <div class="preview-wrap" id="previewWrap">
+      <div class="placeholder" id="placeholderText">
+        QR Code එක මෙහි දිස්වේ
+      </div>
+    </div>
+
+    <div class="status" id="statusText">URL හෝ Text ඇතුළත් කර Generate ඔබන්න</div>
+
+    <footer class="footer">
+      <a href="https://gnrzoop.github.io/zoop/" target="_blank" rel="noopener noreferrer">
+        &copy; <span id="currentYear"></span> CgZoop. All rights reserved.
+      </a>
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    // Automatically set current year (e.g., 2026 -> 2027)
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+    let highResDataUrl = "";
+
+    function buildHighResDataUrl(text) {
+      const tempContainer = document.createElement("div");
+      tempContainer.style.position = "fixed";
+      tempContainer.style.left = "-9999px";
+      tempContainer.style.top = "-9999px";
+      document.body.appendChild(tempContainer);
+
+      const hdSize = 1024;
+      new QRCode(tempContainer, {
+        text: text,
+        width: hdSize,
+        height: hdSize,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      let resultUrl = "";
+      const canvas = tempContainer.querySelector("canvas");
+      const img = tempContainer.querySelector("img");
+
+      if (canvas) {
+        const pad = 48;
+        const outCanvas = document.createElement("canvas");
+        outCanvas.width = hdSize + pad * 2;
+        outCanvas.height = hdSize + pad * 2;
+        const ctx = outCanvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(canvas, pad, pad, hdSize, hdSize);
+        resultUrl = outCanvas.toDataURL("image/png");
+      } else if (img && img.src) {
+        resultUrl = img.src;
+      }
+
+      document.body.removeChild(tempContainer);
+      return resultUrl;
+    }
+
+    function generateQR() {
+      const inputEl = document.getElementById("inputText");
+      const previewWrap = document.getElementById("previewWrap");
+      const dlBtn = document.getElementById("dlBtn");
+      const statusText = document.getElementById("statusText");
+      const text = inputEl.value.trim();
+
+      if (!text) {
+        statusText.textContent = "කරුණාකර URL එකක් හෝ Text එකක් ඇතුළත් කරන්න.";
+        return;
+      }
+
+      if (typeof QRCode === "undefined") {
+        statusText.textContent = "QR library load වී නැහැ. Internet connection එක පරීක්ෂා කරන්න.";
+        return;
+      }
+
+      const dataUrl = buildHighResDataUrl(text);
+      if (!dataUrl) {
+        statusText.textContent = "QR Code එක සෑදීමට නොහැකි විය.";
+        return;
+      }
+
+      highResDataUrl = dataUrl;
+      previewWrap.innerHTML = `<img src="${highResDataUrl}" alt="Generated QR Code" />`;
+      dlBtn.disabled = false;
+      statusText.textContent = "QR Code සූදානම් (1120×1120px Quality PNG)";
+    }
+
+    function downloadHighResQR() {
+      if (!highResDataUrl) return;
+      const link = document.createElement("a");
+      link.href = highResDataUrl;
+      link.download = `qr-code-${Date.now()}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      document.getElementById("statusText").textContent = "High-Quality PNG Download ආරම්භ විය.";
+    }
+
+    function clearAll() {
+      highResDataUrl = "";
+      document.getElementById("inputText").value = "";
+      document.getElementById("previewWrap").innerHTML =
+        '<div class="placeholder">QR Code එක මෙහි දිස්වේ</div>';
+      document.getElementById("dlBtn").disabled = true;
+      document.getElementById("statusText").textContent = "URL හෝ Text ඇතුළත් කර Generate ඔබන්න";
+    }
+  </script>
+</body>
+</html>
