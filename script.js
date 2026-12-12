@@ -1,21 +1,26 @@
-// imposter.html සඳහා සිද්ධිය - කාඩ් එක ක්ලික් කිරීමෙන් පමණක් යයි
-document.addEventListener('DOMContentLoaded', function () {
-    const imposterCard = document.getElementById('imposterCard');
-
-    // කාඩ් එක ක්ලික් කිරීම
-    if (imposterCard) {
-        imposterCard.addEventListener('click', function () {
-            window.location.href = 'imposter.html';
-        });
-    }
-
-    // වසර ස්වයංක්‍රීයව යාවත්කාලීන කිරීම
-    const yearSpans = document.querySelectorAll('#year-display, #copy-year');
+document.addEventListener("DOMContentLoaded", () => {
+    // 1. වත්මන් වසර automatically update කිරීම (2026 -> 2027...)
     const currentYear = new Date().getFullYear();
+    const yearDisplay = document.getElementById("year-display");
+    const copyYear = document.getElementById("copy-year");
 
-    yearSpans.forEach(function (span) {
-        if (span) {
-            span.textContent = currentYear;
+    if (yearDisplay) yearDisplay.textContent = currentYear;
+    if (copyYear) copyYear.textContent = currentYear;
+
+    // 2. Cards / Pages ලැයිස්තුව
+    const items = [
+        { cardId: "imposterCard", page: "imposter.html" },
+        { cardId: "qrcodeCard", page: "qrcode.html" }
+    ];
+
+    // 3. Click event එකෙන් අදාළ HTML page එකට යොමු කිරීම
+    items.forEach(({ cardId, page }) => {
+        const card = document.getElementById(cardId);
+        if (card) {
+            card.style.cursor = "pointer";
+            card.addEventListener("click", () => {
+                window.location.href = page;
+            });
         }
     });
 });
