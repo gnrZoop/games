@@ -9,20 +9,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f080a;
-      --surface: #1b0e13;
-      --card: rgba(34, 16, 22, 0.92);
-      --card-soft: rgba(255, 255, 255, 0.06);
-      --border: rgba(248, 113, 113, 0.24);
-      --border-strong: rgba(248, 113, 113, 0.55);
-      --text: #fff5f5;
-      --muted: #d6b6be;
-      --red: #ef4444;
-      --red-dark: #991b1b;
+      --bg: #060f0d;
+      --surface: #0b1916;
+      --card: rgba(12, 27, 23, 0.94);
+      --card-soft: rgba(255, 255, 255, 0.05);
+      --border: rgba(52, 211, 153, 0.2);
+      --border-strong: rgba(16, 185, 129, 0.58);
+      --text: #f0fdf9;
+      --muted: #94b8af;
+      --red: #10b981;
+      --red-dark: #047857;
       --amber: #f59e0b;
-      --cyan: #38bdf8;
+      --cyan: #14b8a6;
       --green: #22c55e;
-      --shadow: 0 22px 54px -18px rgba(0, 0, 0, 0.8);
+      --shadow: 0 22px 54px -18px rgba(0, 0, 0, 0.82);
       --radius: 24px;
     }
 
@@ -51,9 +51,9 @@
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(620px circle at 15% 12%, rgba(220, 38, 38, 0.26), transparent 56%),
-        radial-gradient(540px circle at 86% 20%, rgba(185, 28, 28, 0.2), transparent 58%),
-        radial-gradient(520px circle at 50% 95%, rgba(245, 158, 11, 0.12), transparent 60%);
+        radial-gradient(680px circle at 12% 8%, rgba(16, 185, 129, 0.18), transparent 55%),
+        radial-gradient(560px circle at 90% 18%, rgba(20, 184, 166, 0.14), transparent 56%),
+        radial-gradient(520px circle at 50% 98%, rgba(245, 158, 11, 0.08), transparent 58%);
     }
 
     #app {
@@ -91,12 +91,12 @@
       width: 42px;
       height: 42px;
       border-radius: 13px;
-      background: linear-gradient(135deg, #ef4444, #991b1b);
+      background: linear-gradient(135deg, #10b981, #0f766e);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 22px;
-      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.4);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.36);
       flex-shrink: 0;
     }
     .brand h1 {
@@ -110,7 +110,7 @@
       display: block;
       font-size: 11px;
       font-weight: 700;
-      color: #fca5a5;
+      color: #6ee7b7;
     }
 
     .header-buttons {
@@ -137,10 +137,10 @@
     }
     .hdr-btn:hover {
       border-color: var(--border-strong);
-      background: rgba(239, 68, 68, 0.18);
+      background: rgba(16, 185, 129, 0.18);
     }
     .hdr-btn.danger {
-      background: linear-gradient(135deg, #dc2626, #991b1b);
+      background: linear-gradient(135deg, #059669, #0f766e);
       border-color: transparent;
       color: #ffffff;
     }
@@ -192,7 +192,7 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      background: rgba(15, 8, 10, 0.55);
+      background: rgba(6, 15, 13, 0.62);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 5px 8px;
@@ -202,7 +202,7 @@
       height: 34px;
       border-radius: 50%;
       border: none;
-      background: rgba(239, 68, 68, 0.24);
+      background: rgba(16, 185, 129, 0.22);
       color: #ffffff;
       font-size: 18px;
       font-weight: 800;
@@ -231,7 +231,7 @@
       flex: 1;
       appearance: none;
       border: 1px solid var(--border);
-      background: rgba(15, 8, 10, 0.45);
+      background: rgba(6, 15, 13, 0.52);
       color: var(--muted);
       font-family: inherit;
       font-size: 13px;
@@ -242,7 +242,7 @@
       transition: all 0.15s;
     }
     .seg-btn.active {
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      background: linear-gradient(135deg, #10b981, #0d9488);
       border-color: transparent;
       color: #ffffff;
     }
@@ -269,7 +269,7 @@
       appearance: none;
       width: 100%;
       border: none;
-      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      background: linear-gradient(135deg, #10b981 0%, #0d9488 100%);
       color: #ffffff;
       font-family: inherit;
       font-size: 15.5px;
@@ -281,7 +281,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 10px 26px -8px rgba(239, 68, 68, 0.55);
+      box-shadow: 0 10px 26px -8px rgba(16, 185, 129, 0.48);
       transition: transform 0.14s, filter 0.15s;
     }
     .btn-primary:hover {
@@ -338,7 +338,7 @@
     .name-input {
       width: 100%;
       padding: 12px 14px;
-      background: rgba(15, 8, 10, 0.55);
+      background: rgba(6, 15, 13, 0.62);
       border: 1.5px solid var(--border);
       border-radius: 12px;
       color: #ffffff;
@@ -351,8 +351,64 @@
     .name-input:focus {
       border-color: var(--red);
     }
+    .name-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .name-wrap .name-input {
+      padding-right: 38px;
+    }
+    .name-clear {
+      position: absolute;
+      right: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(148, 184, 175, 0.22);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .name-clear:hover {
+      background: rgba(148, 184, 175, 0.38);
+    }
+    .name-clear.show {
+      display: inline-flex;
+    }
+    .clear-all-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .link-danger {
+      appearance: none;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .link-danger:hover {
+      background: rgba(239, 68, 68, 0.24);
+    }
     .name-input::placeholder {
-      color: #9e7e86;
+      color: #5b7e76;
     }
 
     /* Game Status Bar */
@@ -362,7 +418,7 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      background: rgba(15, 8, 10, 0.5);
+      background: rgba(6, 15, 13, 0.58);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 10px 14px;
@@ -387,7 +443,7 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #ef4444, #f59e0b);
+      background: linear-gradient(90deg, #10b981, #14b8a6, #f59e0b);
       border-radius: 999px;
       transition: width 0.28s ease;
     }
@@ -409,7 +465,7 @@
       color: #bbf7d0;
     }
     .status-banner.gameover {
-      background: rgba(239, 68, 68, 0.18);
+      background: rgba(16, 185, 129, 0.18);
       border-color: rgba(248, 113, 113, 0.55);
       color: #fecaca;
     }
@@ -447,7 +503,7 @@
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #dc2626, #7f1d1d);
+      background: linear-gradient(135deg, #059669, #115e59);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -480,7 +536,7 @@
       text-decoration: line-through;
     }
     .player-card.eliminated .p-state {
-      color: #fca5a5;
+      color: #6ee7b7;
     }
 
     .action-stack {
@@ -509,7 +565,7 @@
       color: var(--muted);
     }
     .footer-copyright a {
-      color: #fca5a5;
+      color: #34d399;
       text-decoration: none;
       font-weight: 700;
     }
@@ -523,7 +579,7 @@
       position: fixed;
       inset: 0;
       z-index: 1000;
-      background: rgba(8, 3, 5, 0.84);
+      background: rgba(4, 10, 9, 0.84);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       align-items: center;
@@ -538,7 +594,7 @@
       max-width: 460px;
       max-height: 90vh;
       overflow-y: auto;
-      background: #1d0e13;
+      background: #0d1c18;
       border: 1.5px solid var(--border-strong);
       border-radius: 24px;
       padding: 26px 22px;
@@ -672,7 +728,7 @@
       left: 50%;
       transform: translateX(-50%) translateY(18px);
       background: #ffffff;
-      color: #1f0a0e;
+      color: #061210;
       font-size: 13.5px;
       font-weight: 800;
       padding: 10px 18px;
@@ -754,6 +810,10 @@
     <div id="step2" style="display:none;">
       <h2 class="step-title">✏️ ක්‍රීඩකයන්ගේ නම්</h2>
       <p class="step-sub">හිස්ව තැබුවහොත් ක්‍රීඩක 1, 2 ලෙස ස්වයංක්‍රීයව නම් වේ.</p>
+      <div class="clear-all-row">
+        <span>💾 ඔබේ ෆෝන් එකේ පමණක් ස්වයංක්‍රීයව සුරැකේ</span>
+        <button type="button" class="link-danger" id="btnClearAllNames">🗑️ සියල්ල මකන්න</button>
+      </div>
       <div id="nameInputs" class="name-list"></div>
       <div class="action-row">
         <button type="button" class="btn-secondary" id="btnBackStep1">◀ ආපසු</button>
@@ -998,7 +1058,37 @@
       // ============================================================
       // Game State
       // ============================================================
+      const NAMES_KEY = 'zoop_imp_saved_names';
+      const COUNT_KEY = 'zoop_imp_player_count';
+
+      function loadSavedNames() {
+        try {
+          const raw = localStorage.getItem(NAMES_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveNamesArray(arr) {
+        try {
+          localStorage.setItem(NAMES_KEY, JSON.stringify(arr));
+        } catch (e) {}
+      }
+
+      function savePlayerCount(n) {
+        try {
+          localStorage.setItem(COUNT_KEY, String(n));
+        } catch (e) {}
+      }
+
+      let savedNames = loadSavedNames();
       let playerCount = 4;
+      try {
+        const sc = parseInt(localStorage.getItem(COUNT_KEY), 10);
+        if (sc >= 3 && sc <= 20) playerCount = sc;
+      } catch (e) {}
       let impostorCount = 1;
       let hintMode = 'easy'; // 'easy' | 'classic' | 'none'
 
@@ -1090,6 +1180,7 @@
       document.getElementById('playerDec').addEventListener('click', () => {
         if (playerCount > 3) {
           playerCount--;
+          savePlayerCount(playerCount);
           sfxClick();
           updateSetupUI();
         }
@@ -1097,6 +1188,7 @@
       document.getElementById('playerInc').addEventListener('click', () => {
         if (playerCount < 20) {
           playerCount++;
+          savePlayerCount(playerCount);
           sfxClick();
           updateSetupUI();
         }
@@ -1123,20 +1215,66 @@
         });
       });
 
-      document.getElementById('btnToStep2').addEventListener('click', () => {
-        sfxClick();
+      function renderNameInputs() {
         const container = document.getElementById('nameInputs');
-        const oldNames = Array.from(container.querySelectorAll('input')).map(el => el.value);
+        const currentVals = Array.from(container.querySelectorAll('input')).map(el => el.value);
+        if (currentVals.length > 0) {
+          currentVals.forEach((v, idx) => { savedNames[idx] = v; });
+          saveNamesArray(savedNames);
+        }
         container.innerHTML = '';
         for (let i = 0; i < playerCount; i++) {
+          const wrap = document.createElement('div');
+          wrap.className = 'name-wrap';
+
           const inp = document.createElement('input');
           inp.type = 'text';
           inp.className = 'name-input';
           inp.id = `name-${i}`;
+          inp.maxLength = 22;
+          inp.autocomplete = 'off';
           inp.placeholder = `ක්‍රීඩකයා ${i + 1} ගේ නම`;
-          if (oldNames[i]) inp.value = oldNames[i];
-          container.appendChild(inp);
+          inp.value = savedNames[i] || '';
+
+          const clr = document.createElement('button');
+          clr.type = 'button';
+          clr.className = 'name-clear' + (inp.value.length > 0 ? ' show' : '');
+          clr.setAttribute('aria-label', 'නම මකන්න');
+          clr.title = 'මකන්න';
+          clr.textContent = '×';
+
+          inp.addEventListener('input', () => {
+            savedNames[i] = inp.value;
+            saveNamesArray(savedNames);
+            clr.classList.toggle('show', inp.value.length > 0);
+          });
+
+          clr.addEventListener('click', () => {
+            inp.value = '';
+            savedNames[i] = '';
+            saveNamesArray(savedNames);
+            clr.classList.remove('show');
+            inp.focus();
+          });
+
+          wrap.appendChild(inp);
+          wrap.appendChild(clr);
+          container.appendChild(wrap);
         }
+      }
+
+      document.getElementById('btnClearAllNames').addEventListener('click', () => {
+        savedNames = [];
+        try { localStorage.removeItem(NAMES_KEY); } catch (e) {}
+        const container = document.getElementById('nameInputs');
+        container.querySelectorAll('input').forEach(el => el.value = '');
+        container.querySelectorAll('.name-clear').forEach(el => el.classList.remove('show'));
+        showToast('🗑️ සියලුම නම් මකා දැමුවා');
+      });
+
+      document.getElementById('btnToStep2').addEventListener('click', () => {
+        sfxClick();
+        renderNameInputs();
         document.getElementById('step1').style.display = 'none';
         document.getElementById('step2').style.display = 'block';
       });
@@ -1154,8 +1292,12 @@
         players = [];
         for (let i = 0; i < playerCount; i++) {
           const inp = document.getElementById(`name-${i}`);
-          players.push({ name: (inp && inp.value.trim()) ? inp.value.trim() : `ක්‍රීඩක ${i + 1}` });
+          const raw = inp ? inp.value.trim() : '';
+          savedNames[i] = raw;
+          players.push({ name: raw || `ක්‍රීඩක ${i + 1}` });
         }
+        saveNamesArray(savedNames);
+        savePlayerCount(playerCount);
         roundNumber = 1;
         previousAnimalIndex = -1;
         startRound(false);
@@ -1359,7 +1501,7 @@
 
         box.innerHTML = `
           <div style="font-size:44px;margin-bottom:8px;">🗳️</div>
-          <div style="font-size:12px;font-weight:700;color:#fca5a5;margin-bottom:4px;">ඡන්දය ${currentVoterPos + 1} / ${currentVoterOrder.length}</div>
+          <div style="font-size:12px;font-weight:700;color:#6ee7b7;margin-bottom:4px;">ඡන්දය ${currentVoterPos + 1} / ${currentVoterOrder.length}</div>
           <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;color:#fde68a;"></h2>
           <p style="font-size:14px;color:var(--muted);margin-bottom:18px;">ෆෝන් එක මෙම ක්‍රීඩකයාට දී රහසින් ඡන්දය ප්‍රකාශ කරන්න.</p>
           <button type="button" class="btn-primary btn-cyan" id="btnOpenBallot">🔓 ඡන්ද පත්‍රිකාව විවෘත කරන්න</button>
@@ -1560,7 +1702,13 @@
       });
 
       document.getElementById('menuBtn').addEventListener('click', () => {
-        window.location.href = 'index.html';
+        if (document.getElementById('step3').style.display !== 'none' && !gameOver) {
+          askConfirm('📋 මෙනු වෙත යන්නද?', 'දැනට පවතින ක්‍රීඩා වටය අවසන් වී මෙනු පිටුවට යනු ඇත.', () => {
+            window.location.href = 'index.html';
+          });
+        } else {
+          window.location.href = 'index.html';
+        }
       });
 
       document.getElementById('homeBtn').addEventListener('click', () => {
