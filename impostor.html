@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Impostor — සත්තු ගේම | Zoop WebGame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f080a;
+      --surface: #1b0e13;
+      --card: rgba(34, 16, 22, 0.92);
+      --card-soft: rgba(255, 255, 255, 0.06);
+      --border: rgba(248, 113, 113, 0.24);
+      --border-strong: rgba(248, 113, 113, 0.55);
+      --text: #fff5f5;
+      --muted: #d6b6be;
+      --red: #ef4444;
+      --red-dark: #991b1b;
+      --amber: #f59e0b;
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --shadow: 0 22px 54px -18px rgba(0, 0, 0, 0.8);
+      --radius: 24px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Sinhala', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px 14px 36px 14px;
+      overflow-x: hidden;
+    }
+
+    /* Ambient crimson gaming backdrop */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(620px circle at 15% 12%, rgba(220, 38, 38, 0.26), transparent 56%),
+        radial-gradient(540px circle at 86% 20%, rgba(185, 28, 28, 0.2), transparent 58%),
+        radial-gradient(520px circle at 50% 95%, rgba(245, 158, 11, 0.12), transparent 60%);
+    }
+
+    #app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 660px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px 20px 20px;
+      box-shadow: var(--shadow);
+      margin-top: 6px;
+    }
+
+    /* Header */
+    #header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #ef4444, #991b1b);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.4);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+    .brand small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fca5a5;
+    }
+
+    .header-buttons {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .hdr-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+    }
+    .hdr-btn:hover {
+      border-color: var(--border-strong);
+      background: rgba(239, 68, 68, 0.18);
+    }
+    .hdr-btn.danger {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .hdr-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Typography & Layout */
+    .step-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .step-sub {
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Settings Cards on Step 1 */
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 500px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .setup-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+    .setup-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(15, 8, 10, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 8px;
+    }
+    .stepper button {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(239, 68, 68, 0.24);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .stepper button:hover {
+      background: var(--red);
+    }
+    .stepper span {
+      font-size: 20px;
+      font-weight: 800;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    .seg-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+    }
+    .seg-btn {
+      flex: 1;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(15, 8, 10, 0.45);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .seg-btn.active {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    /* Info pill */
+    .animal-count-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      appearance: none;
+      width: 100%;
+      border: none;
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 800;
+      padding: 14px 20px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 26px -8px rgba(239, 68, 68, 0.55);
+      transition: transform 0.14s, filter 0.15s;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #1a0d11;
+      box-shadow: 0 10px 26px -8px rgba(245, 158, 11, 0.45);
+    }
+    .btn-cyan {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 26px -8px rgba(14, 165, 233, 0.45);
+    }
+    .btn-secondary {
+      appearance: none;
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--border-strong);
+    }
+
+    /* Name Inputs */
+    .name-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    @media (max-width: 500px) {
+      .name-list {
+        grid-template-columns: 1fr;
+      }
+    }
+    .name-input {
+      width: 100%;
+      padding: 12px 14px;
+      background: rgba(15, 8, 10, 0.55);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .name-input:focus {
+      border-color: var(--red);
+    }
+    .name-input::placeholder {
+      color: #9e7e86;
+    }
+
+    /* Game Status Bar */
+    .round-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(15, 8, 10, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .round-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #fde68a;
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ef4444, #f59e0b);
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+
+    .status-banner {
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #bae6fd;
+      margin-bottom: 16px;
+    }
+    .status-banner.ready {
+      background: rgba(34, 197, 94, 0.14);
+      border-color: rgba(34, 197, 94, 0.42);
+      color: #bbf7d0;
+    }
+    .status-banner.gameover {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(248, 113, 113, 0.55);
+      color: #fecaca;
+    }
+
+    /* Player Grid */
+    #playerList {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .player-card {
+      appearance: none;
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .player-card:hover:not(:disabled) {
+      transform: translateY(-3px);
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.14);
+    }
+    .player-card .p-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #dc2626, #7f1d1d);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .player-card .p-state {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .player-card.viewed {
+      opacity: 0.55;
+      border-color: rgba(34, 197, 94, 0.45);
+      cursor: default;
+    }
+    .player-card.viewed .p-avatar {
+      background: linear-gradient(135deg, #16a34a, #14532d);
+    }
+    .player-card.viewed .p-state {
+      color: #86efac;
+    }
+    .player-card.eliminated {
+      opacity: 0.36;
+      border-color: rgba(239, 68, 68, 0.5);
+      cursor: default;
+    }
+    .player-card.eliminated .p-name {
+      text-decoration: line-through;
+    }
+    .player-card.eliminated .p-state {
+      color: #fca5a5;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 460px) {
+      .action-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Footer */
+    .footer-copyright {
+      text-align: center;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .footer-copyright a {
+      color: #fca5a5;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .footer-copyright a:hover {
+      text-decoration: underline;
+    }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(8, 3, 5, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal.open {
+      display: flex;
+    }
+    .modal-content {
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #1d0e13;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.85);
+      animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.92) translateY(10px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .animal-icon {
+      font-size: 86px;
+      line-height: 1.1;
+      margin: 8px 0;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
+    }
+    .animal-name {
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .animal-cat {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fde68a;
+      margin-bottom: 16px;
+    }
+    .impostor-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #ef4444, #991b1b);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin: 8px 0 14px 0;
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.45);
+    }
+    .hint-card {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1.5px solid rgba(56, 189, 248, 0.48);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 18px;
+    }
+    .hint-card small {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-bottom: 4px;
+    }
+    .hint-card div {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f0f9ff;
+      line-height: 1.5;
+    }
+
+    /* Vote Options */
+    .vote-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 16px 0;
+    }
+    .vote-option {
+      appearance: none;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--card-soft);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.14s ease;
+    }
+    .vote-option:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .vote-option.selected {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.22);
+      color: #fef3c7;
+    }
+
+    /* Result Breakdown */
+    .result-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 7px 0;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .result-row.top {
+      border-color: var(--red);
+      background: rgba(239, 68, 68, 0.16);
+    }
+    .reveal-box {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: #ffffff;
+      color: #1f0a0e;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2000;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div id="app">
+    <!-- Header -->
+    <div id="header">
+      <div class="brand">
+        <div class="brand-icon">🦊</div>
+        <div>
+          <h1>Impostor — සත්තු ගේම</h1>
+          <small>ZOOP WEBGAME EDITION</small>
+        </div>
+      </div>
+      <div class="header-buttons">
+        <button type="button" class="hdr-btn" id="soundToggle" title="ශබ්දය ON/OFF">🔊 <span id="soundLbl">ON</span></button>
+        <button type="button" class="hdr-btn" id="menuBtn">📋 මෙනු</button>
+        <button type="button" class="hdr-btn danger" id="homeBtn">🏠 Home</button>
+      </div>
+    </div>
+
+    <!-- STEP 1: Setup -->
+    <div id="step1">
+      <h2 class="step-title">ක්‍රීඩාව සකසන්න</h2>
+      <p class="step-sub">ක්‍රීඩකයන් ගණන, Impostor ගණන සහ හින්ට් මට්ටම තෝරාගන්න.</p>
+
+      <div class="setup-grid">
+        <div class="setup-box">
+          <span class="setup-label">👥 ක්‍රීඩකයන් ගණන (3–20)</span>
+          <div class="stepper">
+            <button type="button" id="playerDec" aria-label="අඩු කරන්න">−</button>
+            <span id="playerCountDisplay">4</span>
+            <button type="button" id="playerInc" aria-label="වැඩි කරන්න">+</button>
+          </div>
+        </div>
+
+        <div class="setup-box">
+          <span class="setup-label">🎭 Impostor ගණන</span>
+          <div class="seg-row" id="impSelector">
+            <button type="button" class="seg-btn active" data-imp="1">1 දෙනෙක්</button>
+            <button type="button" class="seg-btn" data-imp="2">2 දෙනෙක්</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-box" style="margin-bottom:14px;">
+        <span class="setup-label">🔍 Impostor හින්ට් මට්ටම</span>
+        <div class="seg-row" id="hintModeSelector">
+          <button type="button" class="seg-btn active" data-hint="easy">පහසු (විශේෂ හින්ට්)</button>
+          <button type="button" class="seg-btn" data-hint="classic">සාමාන්‍ය (මූලික හින්ට්)</button>
+          <button type="button" class="seg-btn" data-hint="none">හින්ට් නැත</button>
+        </div>
+      </div>
+
+      <div class="animal-count-pill">
+        🐾 හැමෝම දන්න සත්තු <strong id="totalAnimalsCount">0</strong> ක් (වන, ගොවිපළ, මුහුදු, පක්ෂීන් සහ කෘමීන්!)
+      </div>
+
+      <button type="button" class="btn-primary" id="btnToStep2">✅ ඊළඟට — නම් ඇතුළත් කරන්න</button>
+    </div>
+
+    <!-- STEP 2: Names -->
+    <div id="step2" style="display:none;">
+      <h2 class="step-title">✏️ ක්‍රීඩකයන්ගේ නම්</h2>
+      <p class="step-sub">හිස්ව තැබුවහොත් ක්‍රීඩක 1, 2 ලෙස ස්වයංක්‍රීයව නම් වේ.</p>
+      <div id="nameInputs" class="name-list"></div>
+      <div class="action-row">
+        <button type="button" class="btn-secondary" id="btnBackStep1">◀ ආපසු</button>
+        <button type="button" class="btn-primary" id="btnStartGame">🎮 සෙල්ලම අරඹන්න</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Playing -->
+    <div id="step3" style="display:none;">
+      <div class="round-bar">
+        <span class="round-chip" id="roundBadge">🔄 වටය 1</span>
+        <span id="aliveBadge">👥 සක්‍රීය: 4</span>
+        <span id="impCountBadge">🎭 Impostor: 1</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="viewProgress"></div>
+      </div>
+
+      <div class="status-banner" id="gameStatus"></div>
+
+      <div id="playerList"></div>
+
+      <div class="action-stack">
+        <div id="voteBtnContainer" style="display:none;">
+          <button type="button" class="btn-primary btn-cyan" id="btnStartVoting">🗳️ රහස් ඡන්දය ආරම්භ කරන්න</button>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary btn-amber" id="btnNewRound">🔄 අලුත් සතා / නව වටය</button>
+          <button type="button" class="btn-secondary" id="btnEditPlayers">✏️ නම් වෙනස් කරන්න</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-copyright">
+      <span>Web game | <span id="year-display">2026</span></span> •
+      <a href="https://gnrzoop.github.io/zoop/" target="_blank" rel="noopener noreferrer">
+        © <span id="copy-year">2026</span> gnrzoop | GitHub
+      </a>
+    </div>
+  </div>
+
+  <!-- Reveal Popup Modal (with Pass-the-phone Privacy Shield) -->
+  <div id="popup" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content" id="popupContent"></div>
+  </div>
+
+  <!-- Secret Vote Modal -->
+  <div id="voteModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content" id="voteModalContent"></div>
+  </div>
+
+  <!-- Result Modal -->
+  <div id="resultModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <h2 id="resultTitle" style="font-size:24px;font-weight:800;margin-bottom:10px;"></h2>
+      <div id="resultContent"></div>
+      <div id="resultActions" style="margin-top:18px;display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal (replaces native confirm()) -->
+  <div id="confirmModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content" style="max-width:380px;">
+      <h2 id="confirmTitle" style="font-size:20px;font-weight:800;margin-bottom:10px;">⚠️ තහවුරු කරන්න</h2>
+      <p id="confirmText" style="font-size:14.5px;color:var(--muted);margin-bottom:18px;line-height:1.6;"></p>
+      <div class="action-row">
+        <button type="button" class="btn-secondary" id="confirmCancel">අවලංගු</button>
+        <button type="button" class="btn-primary" id="confirmOk">ඔව්, කරන්න</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      // ============================================================
+      // 140+ ANIMALS DATABASE (Deduplicated, Sri Lankan + Global!)
+      // Each animal has:
+      //   hint   = classic basic hint (habitat / legs)
+      //   clue   = smarter easy hint (still doesn't reveal the name!)
+      //   cat    = category label
+      // ============================================================
+      const animals = [
+        // වන සතුන් (Well-known Wild Animals)
+        { emoji: '🦁', name: 'සිංහයා', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'කැලෑවේ රජා ලෙස හඳුන්වන මාංශ භක්ෂකයා' },
+        { emoji: '🐯', name: 'කොටියා', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'ඇඟේ තැඹිලි හා කළු ඉරි ඇති වේගවත් දඩයක්කරු' },
+        { emoji: '🐆', name: 'දිවියා', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'යාල සහ විල්පත්තු වනාන්තරවල දැකිය හැකි පුල්ලි සහිත සතා' },
+        { emoji: '🐆', name: 'චීටා', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'ලෝකයේ වේගවත්ම ගොඩබිම දුවන සතා' },
+        { emoji: '🐘', name: 'අලියා', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'ගොඩබිම වෙසෙන විශාලම සතා, දිග හොඬයක් තියෙනවා' },
+        { emoji: '🐘', name: 'ඇතා', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'පෙරහැරේ කරඬුව වඩම්මන දිග දළ ඇති සතා' },
+        { emoji: '🦒', name: 'ජිරාෆ්', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'ලෝකයේ උසම සතා, ඉතා දිගු බෙල්ලක් තියෙනවා' },
+        { emoji: '🦓', name: 'සීබ්‍රා', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'කළු සහ සුදු ඉරි සහිත අශ්ව පවුලේ සතා' },
+        { emoji: '🦛', name: 'හිපෝ', cat: 'වන සතුන්', hint: 'ජලය ආශ්‍රිතව ජීවත් වෙනවා, කකුල් 4ක්', clue: 'දවසේ වැඩි කාලයක් ගංගාවල ගත කරන විශාල කටක් ඇති සතා' },
+        { emoji: '🦏', name: 'රයිනෝ', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'නහය උඩ ශක්තිමත් අඟක් ඇති බරැති සතා' },
+        { emoji: '🐻', name: 'වලසා', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'මී පැණි කන්න ආස, ඝන ලොම් සහිත විශාල සතා' },
+        { emoji: '🐻‍❄️', name: 'හිම වලසා', cat: 'වන සතුන්', hint: 'හිම ප්‍රදේශයේ ජීවත් වෙනවා, කකුල් 4ක්', clue: 'උත්තර ධ්‍රැවයේ අයිස් මත වෙසෙන සුදු පැහැති සතා' },
+        { emoji: '🐼', name: 'පැන්ඩා', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'උණ බට කන්න කැමති චීනයේ කළු–සුදු සතා' },
+        { emoji: '🐨', name: 'කෝලා', cat: 'වන සතුන්', hint: 'ගස් උඩ ජීවත් වෙනවා, කකුල් 4ක්', clue: 'ඕස්ට්‍රේලියාවේ කොළ කන, නිතරම නිදාගන්නා පුංචි සතා' },
+        { emoji: '🦘', name: 'කැන්ගරු', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා', clue: 'පැටවා බඩේ මල්ලක තියාගෙන පැන පැන යන සතා' },
+        { emoji: '🐺', name: 'වෘකයා', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'රංචු වශයෙන් රාත්‍රියට හූ හඬ තබන දඩයක්කරු' },
+        { emoji: '🦊', name: 'නරියා', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'කපටි සතා ලෙස ප්‍රසිද්ධ, ලොම් පිරුණු වලිගයක් තියෙනවා' },
+        { emoji: '🦌', name: 'මුවා', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'අතු බෙදුණු අං සහිත වේගයෙන් දුවන වන සතා' },
+        { emoji: '🦌', name: 'ගෝනා', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'මුවාට වඩා විශාල, හෝර්ටන්තැන්නේ බහුලව ඉන්න සතා' },
+        { emoji: '🐗', name: 'වල් ඌරා', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'තියුණු දළ ඇති වනාන්තරයේ හැසිරෙන දැඩි සතා' },
+        { emoji: '🐃', name: 'මීහරකා', cat: 'වන සතුන්', hint: 'ගොඩබිම/මඩේ ජීවත් වෙනවා, කකුල් 4ක්', clue: 'කුඹුරු හාන්න උදව් වෙන දිග අං සහිත කළු සතා' },
+        { emoji: '🐫', name: 'ඔටුවා', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'කාන්තාරයේ නැව ලෙස හඳුන්වන පිටේ ගොටුව ඇති සතා' },
+        { emoji: '🐒', name: 'වඳුරා', cat: 'වන සතුන්', hint: 'ගස් උඩ සහ ගොඩබිම ජීවත් වෙනවා', clue: 'කෙසෙල් කන්න කැමති, ගස් අතර පනින දඟකාර සතා' },
+        { emoji: '🦍', name: 'ගෝරිල්ලා', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා', clue: 'ඉතා ශක්තිමත්, පපුවට ගසාගන්නා විශාල වානරයා' },
+        { emoji: '🦧', name: 'ඔරංඔටන්', cat: 'වන සතුන්', hint: 'ගස් උඩ ජීවත් වෙනවා', clue: 'තැඹිලි–රතු දිගු ලොම් ඇති දිග අත් සහිත වානරයා' },
+        { emoji: '🦔', name: 'ඉත්තෑවා', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'දිගු තියුණු කළු–සුදු කූරු විහිදුවන වන සතා' },
+        { emoji: '🦥', name: 'උණහපුළුවා', cat: 'වන සතුන්', hint: 'ගස් උඩ ජීවත් වෙනවා', clue: 'ලොකු රවුම් ඇස් ඇති රෑට හෙමින් ඇවිදින සතා' },
+        { emoji: '🦇', name: 'වවුලා', cat: 'වන සතුන්', hint: 'පියාපත් තියෙනවා, රාත්‍රී සතෙක්', clue: 'ඔළුව පහළට එල්ලී නිදාගන්නා පියාඹන සතා' },
+        { emoji: '🐿️', name: 'ලේනා', cat: 'වන සතුන්', hint: 'ගස් උඩ සහ ගොඩබිම ජීවත් වෙනවා', clue: 'පිටේ ඉරි 3ක් ඇති, ගෙඩි කන පුංචි දඟකාර සතා' },
+        { emoji: '🐭', name: 'මීයා', cat: 'වන සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'බළලුන්ගෙන් බේරී දුවන, ගෙවල්වලත් ඉන්න පුංචි සතා' },
+
+        // සුරතල් සහ ගොවිපළ සතුන් (Pets & Farm Animals)
+        { emoji: '🐕', name: 'බල්ලා', cat: 'සුරතල් සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'මිනිසාගේ විශ්වාසවන්තම මිතුරා, වලිගය වනනවා' },
+        { emoji: '🐈', name: 'බළලා', cat: 'සුරතල් සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'මියාව් කියලා කෑගහන, කිරි බොන්න ආස සුරතලා' },
+        { emoji: '🐇', name: 'හාවා', cat: 'සුරතල් සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'දිගු කන් ඇති, කැරට් කන්න ආස සිනිඳු සතා' },
+        { emoji: '🐴', name: 'අශ්වයා', cat: 'ගොවිපළ සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'රේස් දුවන්න සහ කරත්ත අදින්න ගන්නා වේගවත් සතා' },
+        { emoji: '🫏', name: 'බූරුවා', cat: 'ගොවිපළ සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'දිගු කන් ඇති, බර ඇදීමට උදව් වන අශ්ව පවුලේ සතා' },
+        { emoji: '🐄', name: 'එළදෙන', cat: 'ගොවිපළ සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'තණකොළ කාලා අපිට නැවුම් කිරි ලබාදෙන සතා' },
+        { emoji: '🐂', name: 'ගොනා', cat: 'ගොවිපළ සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'ඉතා ශක්තිමත්, ගොන් කරත්ත අදින අං ඇති සතා' },
+        { emoji: '🐏', name: 'බැටළුවා', cat: 'ගොවිපළ සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'ඇඳුම් හදන්න ලොම් ලබාදෙන සුදු සතා' },
+        { emoji: '🐐', name: 'එළුවා', cat: 'ගොවිපළ සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'කඳු නගින්න දක්ෂ, පොඩි රැවුලක් ඇති කිරි සතා' },
+        { emoji: '🐖', name: 'ඌරා', cat: 'ගොවිපළ සතුන්', hint: 'ගොඩබිම ජීවත් වෙනවා, කකුල් 4ක්', clue: 'මඩේ පෙරළෙන්න කැමති, රෝස පැහැති ගොවිපළ සතා' },
+
+        // පක්ෂීන් (Well-known Birds)
+        { emoji: '🦚', name: 'මොනරා', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'වර්ණවත් පිල් කළඹ විහිදුවා නටන අලංකාර පක්ෂියා' },
+        { emoji: '🦜', name: 'ගිරවා', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'මිනිසුන් කියන වචන අනුකරණය කරන කොළ පැහැති කුරුල්ලා' },
+        { emoji: '🦅', name: 'රාජාලියා', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'ඉතා ඉහළින් පියාඹන තියුණු ඇස් ඇති දඩයම් පක්ෂියා' },
+        { emoji: '🦅', name: 'උකුස්සා', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'කුකුළු පැටවුන් අල්ලන්න වේගයෙන් කඩා පනින පක්ෂියා' },
+        { emoji: '🦉', name: 'බකමූණා', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'රාත්‍රියට අවදියෙන් ඉන්න ලොකු ඇස් ඇති කුරුල්ලා' },
+        { emoji: '🕊️', name: 'පරෙවියා', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'සාමයේ සංකේතය ලෙස හඳුන්වන පක්ෂියා' },
+        { emoji: '🦢', name: 'හංසයා', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'දිගු වක්‍ර බෙල්ලක් ඇති ජලයේ පිහිනන ලස්සන පක්ෂියා' },
+        { emoji: '🦩', name: 'ෆ්ලැමින්ගෝ', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'එක කකුලෙන් හිටගෙන ඉන්න රෝස පැහැති උස පක්ෂියා' },
+        { emoji: '🐧', name: 'පෙන්ගුවින්', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'පියාඹන්න බැරි වුණත් අයිස් වතුරේ පිහිනන කළු–සුදු පක්ෂියා' },
+        { emoji: '🦆', name: 'තාරාවා', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'ක්වැක් ක්වැක් කියලා කෑගහන පොකුණේ පිහිනන පක්ෂියා' },
+        { emoji: '🐓', name: 'කුකුළා', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'උදේ පාන්දර අපිව ඇහැරවන්න හඬලන ගොවිපළ පක්ෂියා' },
+        { emoji: '🐓', name: 'වලි කුකුළා', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'ශ්‍රී ලංකාවේ ජාතික පක්ෂියා' },
+        { emoji: '🐔', name: 'කිකිළිය', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'අපිට දිනපතා බිත්තර ලබාදෙන ගෙවත්තේ පක්ෂියා' },
+        { emoji: '🐥', name: 'කුකුළු පැටවා', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'බිත්තරයෙන් එළියට එන කහ පාට පුංචි පැටවා' },
+        { emoji: '🐦‍⬛', name: 'කපුටා', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'කාක් කාක් කියන, ඕනෑම තැනක ඉන්න කළු පක්ෂියා' },
+        { emoji: '🐦', name: 'මයිනා', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'උදේට ගෙවල් අසල කෑගහන කහ හොටක් ඇති කුරුල්ලා' },
+        { emoji: '🐦', name: 'පිළිහුඩුවා', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'වතුරට කිමිදිලා මාළු අල්ලන නිල් පාට පුංචි කුරුල්ලා' },
+        { emoji: '🪿', name: 'පාත්තයා', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'තාරාවට වඩා ටිකක් ලොකු, සුදු පැහැති ජල පක්ෂියා' },
+        { emoji: '🦃', name: 'ටර්කියා (කළුකුමා)', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'ලොකු වලිගය විහිදුවන, නත්තල් කෑමවලට ප්‍රසිද්ධ පක්ෂියා' },
+        { emoji: '🦅', name: 'ගිජුලිහිණියා', cat: 'පක්ෂීන්', hint: 'කකුල් 2ක්, පියාපත් තියෙනවා', clue: 'ඔළුවේ පිහාටු නැති, මළකුණු කන විශාල පක්ෂියා' },
+
+        // ජලජ / මුහුදු සතුන් (Well-known Ocean & Water Animals)
+        { emoji: '🐬', name: 'ඩොල්ෆින්', cat: 'මුහුදු සතුන්', hint: 'ජලයේ ජීවත් වෙනවා, කකුල් නැහැ', clue: 'මිත්‍රශීලී, මුහුදේ උඩ පනින ඉතා බුද්ධිමත් සතා' },
+        { emoji: '🐳', name: 'තල්මසා', cat: 'මුහුදු සතුන්', hint: 'ජලයේ ජීවත් වෙනවා, කකුල් නැහැ', clue: 'පෘථිවියේ ජීවත් වන විශාලම සතා' },
+        { emoji: '🦈', name: 'මෝරා', cat: 'මුහුදු සතුන්', hint: 'ජලයේ ජීවත් වෙනවා, කකුල් නැහැ', clue: 'තියුණු දත් පේළි ඇති මුහුදේ බිහිසුණු දඩයක්කරු' },
+        { emoji: '🐙', name: 'බූවල්ලා', cat: 'මුහුදු සතුන්', hint: 'ජලයේ ජීවත් වෙනවා', clue: 'අඬු 8ක් සහ කළු තීන්ත විදින මුහුදු සතා' },
+        { emoji: '🦑', name: 'දැල්ලා', cat: 'මුහුදු සතුන්', hint: 'ජලයේ ජීවත් වෙනවා', clue: 'දිගු ශරීරයක් ඇති, කෑමට ගන්නා රසවත් මුහුදු සතා' },
+        { emoji: '🦀', name: 'කකුළුවා', cat: 'මුහුදු සතුන්', hint: 'ජලයේ/වෙරළේ ජීවත් වෙනවා', clue: 'පැත්තට ඇවිදින, අඬු දෙකකින් කෙනිත්තන සතා' },
+        { emoji: '🦞', name: 'පොකිරිස්සා', cat: 'මුහුදු සතුන්', hint: 'ජලයේ ජීවත් වෙනවා', clue: 'තද කවචයක් ඇති මිල අධික රසවත් මුහුදු සතා' },
+        { emoji: '🦐', name: 'ඉස්සා', cat: 'මුහුදු සතුන්', hint: 'ජලයේ ජීවත් වෙනවා', clue: 'බැද්දාම රෝස පාට වෙන, පිහිනන කුඩා මුහුදු සතා' },
+        { emoji: '🐠', name: 'ගෝල්ඩ් ෆිෂ්', cat: 'මුහුදු සතුන්', hint: 'ජලයේ ජීවත් වෙනවා, කකුල් නැහැ', clue: 'ගෙවල්වල ටැංකිවල ඇති කරන තැඹිලි–රන්වන් මාළුවා' },
+        { emoji: '🐟', name: 'මාළුවා', cat: 'මුහුදු සතුන්', hint: 'ජලයේ ජීවත් වෙනවා, කකුල් නැහැ', clue: 'කරමල් වලින් හුස්ම ගෙන වරල් වලින් පිහිනන සතා' },
+        { emoji: '🐟', name: 'ගුප්පි', cat: 'මුහුදු සතුන්', hint: 'ජලයේ ජීවත් වෙනවා, කකුල් නැහැ', clue: 'මදුරු කීටයන් කන පාට පාට වලිගයක් ඇති කුඩා මාළුවා' },
+        { emoji: '🪼', name: 'ජෙලිෆිෂ්', cat: 'මුහුදු සතුන්', hint: 'ජලයේ පාවෙනවා, කකුල් නැහැ', clue: 'ඇඟ විනිවිද පේන, ඇල්ලුවොත් දැවෙන කුඩයක් වගේ සතා' },
+        { emoji: '🦭', name: 'සීල් මත්ස්‍යයා', cat: 'මුහුදු සතුන්', hint: 'ජලයේ සහ අයිස් මත ජීවත් වෙනවා', clue: 'අත්පුඩි ගහන, බෝලයක් නහය උඩ තියාගන්න සතා' },
+
+        // උරගයින් සහ කුඩා සතුන් (Reptiles & Small Animals)
+        { emoji: '🐊', name: 'කිඹුලා', cat: 'උරගයින්', hint: 'කකුල් 4ක්, ජලයේ සහ ගොඩබිම', clue: 'කට ලොකු, කඳුළු හෙළනවා කියන බිහිසුණු ජල උරගයා' },
+        { emoji: '🐢', name: 'ඉබ්බා', cat: 'උරගයින්', hint: 'කකුල් 4ක්, ජලයේ සහ ගොඩබිම', clue: 'හෙමින් යන, පිටේ තද කටුවක් උස්සගෙන යන සතා' },
+        { emoji: '🐢', name: 'කැස්බෑවා', cat: 'උරගයින්', hint: 'ජලයේ ජීවත් වෙනවා', clue: 'බිත්තර දාන්න රෑට වෙරළට එන මුහුදු ඉබ්බා' },
+        { emoji: '🐸', name: 'ගෙම්බා', cat: 'උරගයින්', hint: 'කකුල් 4ක්, ජලයේ සහ ගොඩබිම', clue: 'වැස්ස කාලෙට බක බක ගාන පැන පැන යන සතා' },
+        { emoji: '🦎', name: 'කටුස්සා', cat: 'උරගයින්', hint: 'කකුල් 4ක්, ගොඩබිම', clue: 'ගස්වල සහ වැටවල්වල ඉන්න පුංචි උරගයා' },
+        { emoji: '🦎', name: 'හූනා', cat: 'උරගයින්', hint: 'කකුල් 4ක්, බිත්තිවල ඉන්නවා', clue: 'ගෙදර සිවිලිමේ ඉඳලා කෘමීන් කන ටික් ටික් ගාන සතා' },
+        { emoji: '🦎', name: 'චැමේලියන්', cat: 'උරගයින්', hint: 'කකුල් 4ක්, ගස් උඩ', clue: 'පරිසරයට අනුව ඇඟේ පාට වෙනස් කරගන්නා සතා' },
+        { emoji: '🐍', name: 'නාගයා', cat: 'උරගයින්', hint: 'කකුල් නැහැ, බඩගානවා', clue: 'බෙල්ල පුම්බලා පෙනය විහිදුවන විෂ සහිත සර්පයා' },
+        { emoji: '🐍', name: 'පිඹුරා', cat: 'උරගයින්', hint: 'කකුල් නැහැ, බඩගානවා', clue: 'විෂ නැතත් ඇඟේ එතිලා ගොදුරු ගිලින යෝධ සර්පයා' },
+        { emoji: '🐍', name: 'පොළොංගා', cat: 'උරගයින්', hint: 'කකුල් නැහැ, බඩගානවා', clue: 'කෙටි හා මහත ඇඟක් ඇති භයානක විෂ සර්පයා' },
+        { emoji: '🐍', name: 'ඇනකොන්ඩා', cat: 'උරගයින්', hint: 'කකුල් නැහැ, ජලයේ/බඩගානවා', clue: 'ලෝකයේ විශාලම සහ බරම ජලජ සර්පයා' },
+        { emoji: '🐌', name: 'ගොළුබෙල්ලා', cat: 'කුඩා සතුන්', hint: 'කකුල් නැහැ, හෙමින් යනවා', clue: 'වැස්සට එන, කටුවක් ඇතුළේ ජීවත් වෙන ඉතා හෙමින් යන සතා' },
+        { emoji: '🪱', name: 'පණුවා', cat: 'කුඩා සතුන්', hint: 'කකුල් නැහැ, පසේ ඉන්නවා', clue: 'තෙත් පසේ ජීවත් වෙන කකුල් නැති කුඩා සතා' },
+
+        // කෘමීන් (Well-known Insects & Bugs)
+        { emoji: '🦋', name: 'සමනලයා', cat: 'කෘමීන්', hint: 'කකුල් 6ක්, පියාඹනවා', clue: 'දළඹුවෙක් වෙලා ඉඳලා පාට පාට පියාපත් ලබන සතා' },
+        { emoji: '🦋', name: 'සළඹයා', cat: 'කෘමීන්', hint: 'කකුල් 6ක්, පියාඹනවා', clue: 'රෑට ගෙදර ලයිට් එළියට එන සමනල පවුලේ සතා' },
+        { emoji: '🐝', name: 'මී මැස්සා', cat: 'කෘමීන්', hint: 'කකුල් 6ක්, පියාඹනවා', clue: 'මල් වලින් පැණි එකතු කරලා මී පැණි හදන සතා' },
+        { emoji: '🐝', name: 'දෙබරා', cat: 'කෘමීන්', hint: 'කකුල් 6ක්, පියාඹනවා', clue: 'ගස්වල ලොකු වද බඳින භයානක දෂ්ට කරන කෘමියා' },
+        { emoji: '🦟', name: 'මදුරුවා', cat: 'කෘමීන්', hint: 'කකුල් 6ක්, පියාඹනවා', clue: 'රෑට කන ලඟ හීන් හඬක් දාලා ලේ බොන කරදරකාරයා' },
+        { emoji: '🪰', name: 'මැස්සා', cat: 'කෘමීන්', hint: 'කකුල් 6ක්, පියාඹනවා', clue: 'කෑම උඩ වහලා ලෙඩ බෝ කරන කළු පියාඹන කෘමියා' },
+        { emoji: '🐜', name: 'කුහුඹුවා', cat: 'කෘමීන්', hint: 'කකුල් 6ක්, බඩගානවා', clue: 'සීනි තියෙන තැනකට පේළියට එන කඩිසර සතා' },
+        { emoji: '🐜', name: 'දිමියා', cat: 'කෘමීන්', hint: 'කකුල් 6ක්, ගස්වල ඉන්නවා', clue: 'කොළ අලවා ගස්වල කූඩු හදන, හපන රතු කුහුඹුවා' },
+        { emoji: '🦗', name: 'පළඟැටියා', cat: 'කෘමීන්', hint: 'කකුල් 6ක්, පනිනවා/පියාඹනවා', clue: 'කොළ පාට, තණකොළ උඩ දුර පනින කෘමියා' },
+        { emoji: '🦗', name: 'රැහැයියා', cat: 'කෘමීන්', hint: 'කකුල් 6ක්, රෑට හඬ නගනවා', clue: 'රාත්‍රියට දිගටම කීචි කීචි ගාමින් කෑගහන කෘමියා' },
+        { emoji: '🪳', name: 'කැරපොත්තා', cat: 'කෘමීන්', hint: 'කකුල් 6ක්, බඩගානවා', clue: 'රාත්‍රියට කුස්සියේ ඇවිදින, ගොඩක් අය බය වෙන සතා' },
+        { emoji: '🐛', name: 'දළඹුවා', cat: 'කෘමීන්', hint: 'කුඩා කකුල් ගොඩක්, බඩගානවා', clue: 'ගස් කොළ කාලා පසුව සමනලයෙක් වෙන සතා' },
+        { emoji: '🪲', name: 'කුරුමිණියා', cat: 'කෘමීන්', hint: 'කකුල් 6ක්, පියාඹනවා', clue: 'පිටේ තද කටුවක් ඇති දිලිසෙන කුඩා කෘමියා' },
+        { emoji: '🕷️', name: 'මකුළුවා', cat: 'කුඩා සතුන්', hint: 'කකුල් 8ක් තියෙනවා', clue: 'කෘමීන් අල්ලන්න දැල් වියන කකුල් 8 සතා' },
+        { emoji: '🦂', name: 'ගෝනුස්සා', cat: 'කුඩා සතුන්', hint: 'කකුල් 8ක් තියෙනවා', clue: 'වලිගයේ විෂ කටුවක් ඇති භයානක කුඩා සතා' },
+
+        // ප්‍රසිද්ධ විශේෂ / චිත්‍රපට සතුන් (Everyone knows these!)
+        { emoji: '🦖', name: 'ඩයිනෝසෝරයා', cat: 'විශේෂ සතුන්', hint: 'ඉස්සර කාලේ ගොඩබිම හිටියා', clue: 'දැන් වඳවී ගිය, චිත්‍රපටවල ඉන්න යෝධ සතා' },
+        { emoji: '🐉', name: 'මකරා', cat: 'විශේෂ සතුන්', hint: 'පියාපත් සහ කකුල් ඇති', clue: 'කටින් ගින්දර පිටකරන කතන්දරවල ඉන්න විශාල සතා' }
+      ];
+
+      document.getElementById('totalAnimalsCount').textContent = String(animals.length);
+
+      // ============================================================
+      // Web Audio Sound Effects (subtle, muteable)
+      // ============================================================
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function playTone(freq, duration = 0.09, type = 'sine', vol = 0.08) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      function sfxClick() { playTone(520, 0.06, 'triangle', 0.06); }
+      function sfxReveal() { playTone(440, 0.08); setTimeout(() => playTone(660, 0.14), 70); }
+      function sfxImp() { playTone(220, 0.16, 'sawtooth', 0.05); setTimeout(() => playTone(165, 0.24, 'sawtooth', 0.05), 110); }
+      function sfxWin() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.16, 'triangle', 0.07), i * 85)); }
+      function sfxLose() { [330, 294, 247, 196].forEach((f, i) => setTimeout(() => playTone(f, 0.18, 'sawtooth', 0.04), i * 100)); }
+
+      // ============================================================
+      // Game State
+      // ============================================================
+      let playerCount = 4;
+      let impostorCount = 1;
+      let hintMode = 'easy'; // 'easy' | 'classic' | 'none'
+
+      let players = [];
+      let impostorIndices = [];
+      let viewedPlayers = [];
+      let eliminatedPlayers = [];
+      let currentAnimalIndex = 0;
+      let previousAnimalIndex = -1;
+      let roundNumber = 1;
+      let votes = {};
+      let currentVoterOrder = [];
+      let currentVoterPos = 0;
+      let gameOver = false;
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+      }
+
+      // Custom confirm modal helper (replaces native confirm())
+      let confirmCb = null;
+      function askConfirm(title, text, onYes) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmText').textContent = text;
+        confirmCb = onYes;
+        document.getElementById('confirmModal').classList.add('open');
+      }
+      document.getElementById('confirmCancel').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.remove('open');
+        confirmCb = null;
+      });
+      document.getElementById('confirmOk').addEventListener('click', () => {
+        document.getElementById('confirmModal').classList.remove('open');
+        if (typeof confirmCb === 'function') confirmCb();
+        confirmCb = null;
+      });
+
+      // Utility: pick unique random indices
+      function pickRandomAnimal() {
+        let idx;
+        do {
+          idx = Math.floor(Math.random() * animals.length);
+        } while (animals.length > 1 && idx === previousAnimalIndex);
+        previousAnimalIndex = idx;
+        return idx;
+      }
+
+      function pickImpostors(total, count) {
+        const maxAllowed = Math.min(count, Math.max(1, Math.floor((total - 1) / 2)));
+        const pool = Array.from({ length: total }, (_, i) => i);
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        return pool.slice(0, maxAllowed);
+      }
+
+      function getAliveIndices() {
+        return players.map((_, i) => i).filter(i => !eliminatedPlayers.includes(i));
+      }
+
+      function getAliveImpostors() {
+        return impostorIndices.filter(i => !eliminatedPlayers.includes(i));
+      }
+
+      // ============================================================
+      // Step 1 Controls
+      // ============================================================
+      const countDisplay = document.getElementById('playerCountDisplay');
+      function updateSetupUI() {
+        countDisplay.textContent = String(playerCount);
+        const canTwo = playerCount >= 5;
+        const btn2 = document.querySelector('#impSelector [data-imp="2"]');
+        btn2.disabled = !canTwo;
+        btn2.style.opacity = canTwo ? '1' : '0.4';
+        if (!canTwo && impostorCount === 2) {
+          impostorCount = 1;
+          document.querySelectorAll('#impSelector .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.imp === '1'));
+        }
+      }
+      updateSetupUI();
+
+      document.getElementById('playerDec').addEventListener('click', () => {
+        if (playerCount > 3) {
+          playerCount--;
+          sfxClick();
+          updateSetupUI();
+        }
+      });
+      document.getElementById('playerInc').addEventListener('click', () => {
+        if (playerCount < 20) {
+          playerCount++;
+          sfxClick();
+          updateSetupUI();
+        }
+      });
+
+      document.querySelectorAll('#impSelector .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = parseInt(btn.dataset.imp, 10);
+          if (val === 2 && playerCount < 5) {
+            showToast('Impostor 2 දෙනෙක් සඳහා අවම වශයෙන් ක්‍රීඩකයන් 5 දෙනෙක් අවශ්‍යයි');
+            return;
+          }
+          impostorCount = val;
+          sfxClick();
+          document.querySelectorAll('#impSelector .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      document.querySelectorAll('#hintModeSelector .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          hintMode = btn.dataset.hint;
+          sfxClick();
+          document.querySelectorAll('#hintModeSelector .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      document.getElementById('btnToStep2').addEventListener('click', () => {
+        sfxClick();
+        const container = document.getElementById('nameInputs');
+        const oldNames = Array.from(container.querySelectorAll('input')).map(el => el.value);
+        container.innerHTML = '';
+        for (let i = 0; i < playerCount; i++) {
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.className = 'name-input';
+          inp.id = `name-${i}`;
+          inp.placeholder = `ක්‍රීඩකයා ${i + 1} ගේ නම`;
+          if (oldNames[i]) inp.value = oldNames[i];
+          container.appendChild(inp);
+        }
+        document.getElementById('step1').style.display = 'none';
+        document.getElementById('step2').style.display = 'block';
+      });
+
+      document.getElementById('btnBackStep1').addEventListener('click', () => {
+        sfxClick();
+        document.getElementById('step2').style.display = 'none';
+        document.getElementById('step1').style.display = 'block';
+      });
+
+      // ============================================================
+      // Start Game / New Round
+      // ============================================================
+      document.getElementById('btnStartGame').addEventListener('click', () => {
+        players = [];
+        for (let i = 0; i < playerCount; i++) {
+          const inp = document.getElementById(`name-${i}`);
+          players.push({ name: (inp && inp.value.trim()) ? inp.value.trim() : `ක්‍රීඩක ${i + 1}` });
+        }
+        roundNumber = 1;
+        previousAnimalIndex = -1;
+        startRound(false);
+        document.getElementById('step2').style.display = 'none';
+        document.getElementById('step3').style.display = 'block';
+      });
+
+      function startRound(incrementRound = true) {
+        if (incrementRound) roundNumber++;
+        viewedPlayers = [];
+        eliminatedPlayers = [];
+        votes = {};
+        gameOver = false;
+        currentAnimalIndex = pickRandomAnimal();
+        impostorIndices = pickImpostors(players.length, impostorCount);
+        sfxReveal();
+        renderPlayers();
+        updateStatus();
+      }
+
+      document.getElementById('btnNewRound').addEventListener('click', () => {
+        askConfirm('🔄 අලුත් සතා / නව වටය', 'මෙම වටය අවසන් කර අලුත් සතෙක් සහ අලුත් Impostor කෙනෙක් සමඟ නව වටයක් ආරම්භ කරන්නද?', () => {
+          startRound(true);
+          showToast(`වටය ${roundNumber} ආරම්භ විය! 🐾`);
+        });
+      });
+
+      document.getElementById('btnEditPlayers').addEventListener('click', () => {
+        document.getElementById('step3').style.display = 'none';
+        document.getElementById('step2').style.display = 'block';
+      });
+
+      // ============================================================
+      // Render Players & Status
+      // ============================================================
+      function renderPlayers() {
+        const list = document.getElementById('playerList');
+        list.innerHTML = '';
+
+        players.forEach((p, idx) => {
+          const isElim = eliminatedPlayers.includes(idx);
+          const isViewed = viewedPlayers.includes(idx);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'player-card';
+          if (isElim) {
+            btn.classList.add('eliminated');
+            btn.disabled = true;
+          } else if (isViewed) {
+            btn.classList.add('viewed');
+            btn.disabled = true;
+          }
+
+          const initial = Array.from(p.name)[0] || '?';
+          const stateText = isElim ? '❌ ඉවත් විය' : (isViewed ? '✅ බලා අවසන්' : '👆 බලන්න ඔබන්න');
+
+          btn.innerHTML = `<div class="p-avatar">${initial}</div><div class="p-name"></div><div class="p-state">${stateText}</div>`;
+          btn.querySelector('.p-name').textContent = p.name;
+
+          btn.addEventListener('click', () => {
+            if (gameOver || isElim || isViewed) return;
+            openRevealShield(idx);
+          });
+          list.appendChild(btn);
+        });
+
+        const alive = getAliveIndices();
+        const aliveImp = getAliveImpostors();
+        document.getElementById('roundBadge').textContent = `🔄 වටය ${roundNumber}`;
+        document.getElementById('aliveBadge').textContent = `👥 සක්‍රීය: ${alive.length}`;
+        document.getElementById('impCountBadge').textContent = `🎭 Impostor: ${aliveImp.length}`;
+
+        const viewedAlive = alive.filter(i => viewedPlayers.includes(i)).length;
+        const pct = alive.length > 0 ? Math.round((viewedAlive / alive.length) * 100) : 0;
+        document.getElementById('viewProgress').style.width = pct + '%';
+      }
+
+      function updateStatus() {
+        const status = document.getElementById('gameStatus');
+        const voteBox = document.getElementById('voteBtnContainer');
+        const alive = getAliveIndices();
+        const viewedAlive = alive.filter(i => viewedPlayers.includes(i)).length;
+
+        status.className = 'status-banner';
+
+        if (gameOver) {
+          status.classList.add('gameover');
+          status.textContent = '🏁 වටය අවසන්! නව වටයක් සඳහා "අලුත් සතා / නව වටය" ඔබන්න.';
+          voteBox.style.display = 'none';
+          return;
+        }
+
+        if (viewedAlive < alive.length) {
+          status.textContent = `🔍 හැමෝම තමන්ගේ කාඩ් එක බලනකම් ඉන්න... (${viewedAlive}/${alive.length})`;
+          voteBox.style.display = 'none';
+        } else {
+          status.classList.add('ready');
+          status.textContent = '🗣️ සාකච්ඡා කර අවසන් වූ විට රහස් ඡන්දය ආරම්භ කරන්න!';
+          voteBox.style.display = 'block';
+        }
+      }
+
+      // ============================================================
+      // Pass-the-phone Reveal Shield + Animal Popup
+      // ============================================================
+      function openRevealShield(index) {
+        sfxClick();
+        const popup = document.getElementById('popup');
+        const content = document.getElementById('popupContent');
+        const player = players[index];
+
+        content.innerHTML = `
+          <div style="font-size:48px;margin-bottom:8px;">🙈</div>
+          <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;color:#fde68a;"></h2>
+          <p style="font-size:14.5px;color:var(--muted);margin-bottom:20px;line-height:1.6;">
+            අන් අය නොබලන ලෙස ෆෝන් එක ඔබ ළඟට ගෙන පහත බොත්තම ඔබන්න.
+          </p>
+          <button type="button" class="btn-primary btn-amber" id="btnRevealNow">👀 මගේ කාඩ් එක පෙන්වන්න</button>
+        `;
+        content.querySelector('h2').textContent = player.name;
+        popup.classList.add('open');
+
+        document.getElementById('btnRevealNow').addEventListener('click', () => {
+          showAnimalCard(index);
+        });
+      }
+
+      function showAnimalCard(index) {
+        const content = document.getElementById('popupContent');
+        const player = players[index];
+        const animal = animals[currentAnimalIndex];
+        const isImpostor = impostorIndices.includes(index);
+
+        let inner = `<h2 style="font-size:20px;color:#fde68a;margin-bottom:6px;"></h2>`;
+
+        // CRITICAL: Always play the exact same sound so nobody can detect the Impostor by audio!
+        sfxReveal();
+
+        if (isImpostor) {
+          inner += `<div style="font-size:58px;margin:6px 0;">🎭</div>`;
+          inner += `<div class="impostor-badge">ඔබ තමයි IMPOSTOR!</div>`;
+          inner += `<p style="font-size:14px;color:var(--muted);margin-bottom:14px;">සතා කවුදැයි අනුමාන කරමින් අනිත් අයට නොතේරෙන ලෙස කතා කරන්න.</p>`;
+
+          if (hintMode === 'easy') {
+            inner += `<div class="hint-card"><small>🔍 විශේෂ හින්ට් එක (${animal.cat})</small><div>${animal.clue}</div></div>`;
+          } else if (hintMode === 'classic') {
+            inner += `<div class="hint-card"><small>🔍 මූලික හින්ට් එක</small><div>${animal.hint}</div></div>`;
+          } else {
+            inner += `<div class="hint-card"><small>🔥 අභියෝග මාදිලිය</small><div>මෙම වටයේ හින්ට් නොමැත!</div></div>`;
+          }
+        } else {
+          inner += `<div class="animal-icon">${animal.emoji}</div>`;
+          inner += `<div class="animal-name">${animal.name}</div>`;
+          inner += `<div class="animal-cat">🐾 ${animal.cat}</div>`;
+          inner += `<p style="font-size:13.5px;color:var(--muted);margin-bottom:16px;">සතාගේ නම කෙළින්ම නොකියා, කෙටි ඉඟියක් දී Impostor හඳුනාගන්න.</p>`;
+        }
+
+        inner += `<button type="button" class="btn-primary" id="btnHideCard">✅ බලා අවසන් (සඟවන්න)</button>`;
+        content.innerHTML = inner;
+        content.querySelector('h2').textContent = player.name;
+
+        if (!viewedPlayers.includes(index)) {
+          viewedPlayers.push(index);
+          renderPlayers();
+          updateStatus();
+        }
+
+        document.getElementById('btnHideCard').addEventListener('click', () => {
+          sfxClick();
+          document.getElementById('popup').classList.remove('open');
+        });
+      }
+
+      // ============================================================
+      // Secret Voting (Pass-the-phone Shield per voter!)
+      // ============================================================
+      document.getElementById('btnStartVoting').addEventListener('click', () => {
+        if (gameOver) return;
+        const alive = getAliveIndices();
+        if (alive.length < 3) {
+          showToast('ඡන්දය දෙන්න ක්‍රීඩකයන් 3 දෙනෙක් අවශ්‍යයි');
+          return;
+        }
+        votes = {};
+        currentVoterOrder = [...alive];
+        currentVoterPos = 0;
+        sfxClick();
+        document.getElementById('voteModal').classList.add('open');
+        showVoterShield();
+      });
+
+      function showVoterShield() {
+        if (currentVoterPos >= currentVoterOrder.length) {
+          calculateVotes();
+          return;
+        }
+        const voterIdx = currentVoterOrder[currentVoterPos];
+        const voter = players[voterIdx];
+        const box = document.getElementById('voteModalContent');
+
+        box.innerHTML = `
+          <div style="font-size:44px;margin-bottom:8px;">🗳️</div>
+          <div style="font-size:12px;font-weight:700;color:#fca5a5;margin-bottom:4px;">ඡන්දය ${currentVoterPos + 1} / ${currentVoterOrder.length}</div>
+          <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;color:#fde68a;"></h2>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:18px;">ෆෝන් එක මෙම ක්‍රීඩකයාට දී රහසින් ඡන්දය ප්‍රකාශ කරන්න.</p>
+          <button type="button" class="btn-primary btn-cyan" id="btnOpenBallot">🔓 ඡන්ද පත්‍රිකාව විවෘත කරන්න</button>
+        `;
+        box.querySelector('h2').textContent = voter.name;
+        document.getElementById('btnOpenBallot').addEventListener('click', () => {
+          sfxClick();
+          showBallot(voterIdx);
+        });
+      }
+
+      function showBallot(voterIdx) {
+        const voter = players[voterIdx];
+        const candidates = getAliveIndices().filter(i => i !== voterIdx);
+        const box = document.getElementById('voteModalContent');
+
+        box.innerHTML = `
+          <h2 style="font-size:20px;font-weight:800;color:#fde68a;margin-bottom:4px;"></h2>
+          <p style="font-size:13.5px;color:var(--muted);">Impostor කියලා සැක කරන කෙනාව තෝරන්න:</p>
+          <div class="vote-grid" id="ballotOptions"></div>
+          <button type="button" class="btn-primary btn-cyan" id="btnConfirmVote">✅ ඡන්දය තහවුරු කරන්න</button>
+        `;
+        box.querySelector('h2').textContent = `${voter.name} — ඔබේ ඡන්දය`;
+
+        let selectedIdx = null;
+        const grid = document.getElementById('ballotOptions');
+        candidates.forEach(cIdx => {
+          const opt = document.createElement('button');
+          opt.type = 'button';
+          opt.className = 'vote-option';
+          opt.innerHTML = `<span class="opt-name"></span><span>◯</span>`;
+          opt.querySelector('.opt-name').textContent = players[cIdx].name;
+          opt.addEventListener('click', () => {
+            sfxClick();
+            selectedIdx = cIdx;
+            grid.querySelectorAll('.vote-option').forEach(el => {
+              el.classList.remove('selected');
+              el.lastElementChild.textContent = '◯';
+            });
+            opt.classList.add('selected');
+            opt.lastElementChild.textContent = '◉';
+          });
+          grid.appendChild(opt);
+        });
+
+        document.getElementById('btnConfirmVote').addEventListener('click', () => {
+          if (selectedIdx === null) {
+            showToast('කරුණාකර කෙනෙක් තෝරන්න!');
+            return;
+          }
+          votes[voterIdx] = selectedIdx;
+          sfxReveal();
+          showToast(`✅ ${voter.name} ගේ ඡන්දය සටහන් විය`);
+          currentVoterPos++;
+          showVoterShield();
+        });
+      }
+
+      // ============================================================
+      // Calculate Votes & Exact Win Conditions (Fixed!)
+      // ============================================================
+      function calculateVotes() {
+        document.getElementById('voteModal').classList.remove('open');
+
+        const counts = {};
+        Object.values(votes).forEach(target => {
+          counts[target] = (counts[target] || 0) + 1;
+        });
+
+        let maxVotes = 0;
+        let topCandidates = [];
+        Object.entries(counts).forEach(([idxStr, c]) => {
+          const idx = parseInt(idxStr, 10);
+          if (c > maxVotes) {
+            maxVotes = c;
+            topCandidates = [idx];
+          } else if (c === maxVotes) {
+            topCandidates.push(idx);
+          }
+        });
+
+        const tie = topCandidates.length !== 1;
+        const eliminatedIdx = tie ? null : topCandidates[0];
+        const animal = animals[currentAnimalIndex];
+        const impostorNames = impostorIndices.map(i => players[i].name).join(', ');
+
+        let rowsHtml = '';
+        Object.entries(counts)
+          .sort((a, b) => b[1] - a[1])
+          .forEach(([idxStr, c]) => {
+            const idx = parseInt(idxStr, 10);
+            const isTop = !tie && idx === eliminatedIdx;
+            rowsHtml += `<div class="result-row${isTop ? ' top' : ''}"><span>${players[idx].name}</span><span>${c} ඡන්ද</span></div>`;
+          });
+
+        const titleEl = document.getElementById('resultTitle');
+        const contentEl = document.getElementById('resultContent');
+        const actionsEl = document.getElementById('resultActions');
+        actionsEl.innerHTML = '';
+
+        let detailHtml = '';
+
+        if (tie) {
+          titleEl.textContent = '🤝 ඡන්ද සමානයි!';
+          titleEl.style.color = '#f59e0b';
+          detailHtml = `<p style="font-size:15px;color:var(--muted);margin-bottom:12px;">කිසිවෙක් ඉවත් වුණේ නැත. තවදුරටත් සාකච්ඡා කර නැවත ඡන්දය දෙන්න.</p>${rowsHtml}`;
+          actionsEl.innerHTML = `<button type="button" class="btn-primary btn-cyan" id="btnNextVote">🗳️ නැවත ඡන්දය දෙන්න</button>`;
+        } else {
+          eliminatedPlayers.push(eliminatedIdx);
+          const wasImp = impostorIndices.includes(eliminatedIdx);
+          const aliveImp = getAliveImpostors();
+          const aliveAll = getAliveIndices();
+          const aliveCrew = aliveAll.filter(i => !impostorIndices.includes(i));
+
+          if (wasImp && aliveImp.length === 0) {
+            // CREW WINS!
+            gameOver = true;
+            sfxWin();
+            titleEl.textContent = '🎉 කණ්ඩායම ජයග්‍රහණය කළා!';
+            titleEl.style.color = '#22c55e';
+            detailHtml = `
+              <p style="font-size:15.5px;color:#bbf7d0;margin-bottom:12px;">✅ <strong>${players[eliminatedIdx].name}</strong> තමයි Impostor! ඔබ සියලු දෙනාම Impostor හඳුනාගත්තා.</p>
+              ${rowsHtml}
+              <div class="reveal-box">
+                <div>🎭 <strong>Impostor:</strong> ${impostorNames}</div>
+                <div>${animal.emoji} <strong>සතා:</strong> ${animal.name}</div>
+              </div>
+            `;
+            actionsEl.innerHTML = `<button type="button" class="btn-primary btn-amber" id="btnPlayAgain">🔄 අලුත් සතා සමඟ නැවත ක්‍රීඩා කරන්න</button>`;
+          } else if (aliveImp.length >= aliveCrew.length) {
+            // IMPOSTOR WINS! (Fixed bug: no longer wrongly called Tie!)
+            gameOver = true;
+            sfxLose();
+            titleEl.textContent = '😈 Impostor ජයග්‍රහණය කළා!';
+            titleEl.style.color = '#ef4444';
+            const subMsg = wasImp
+              ? `✅ ${players[eliminatedIdx].name} Impostor වුණත් තවත් Impostor කෙනෙක් ඉතිරිව සිටියා!`
+              : `❌ ${players[eliminatedIdx].name} වැරදි කෙනෙක්! ඉතිරි ක්‍රීඩකයන් අතර Impostor සැඟවී දිනුම්.`;
+            detailHtml = `
+              <p style="font-size:15px;color:#fecaca;margin-bottom:12px;">${subMsg}</p>
+              ${rowsHtml}
+              <div class="reveal-box">
+                <div>🎭 <strong>Impostor:</strong> ${impostorNames}</div>
+                <div>${animal.emoji} <strong>සතා:</strong> ${animal.name}</div>
+              </div>
+            `;
+            actionsEl.innerHTML = `<button type="button" class="btn-primary btn-amber" id="btnPlayAgain">🔄 අලුත් සතා සමඟ නැවත ක්‍රීඩා කරන්න</button>`;
+          } else {
+            // Round continues!
+            sfxImp();
+            titleEl.textContent = wasImp ? '🎯 Impostor කෙනෙක් අල්ලා ගත්තා!' : '😢 වැරදි කෙනෙක් ඉවත් වුණා!';
+            titleEl.style.color = wasImp ? '#38bdf8' : '#ef4444';
+            const msg = wasImp
+              ? `✅ ${players[eliminatedIdx].name} Impostor කෙනෙක්! නමුත් තවත් ${aliveImp.length} දෙනෙක් ඉතිරිව ඇත.`
+              : `❌ ${players[eliminatedIdx].name} සාමාන්‍ය ක්‍රීඩකයෙක්. ඉතිරි ක්‍රීඩකයන් ${aliveAll.length} දෙනයි.`;
+            detailHtml = `<p style="font-size:15px;margin-bottom:12px;">${msg}</p>${rowsHtml}`;
+            actionsEl.innerHTML = `<button type="button" class="btn-primary btn-cyan" id="btnNextVote">🗳️ ඊළඟ ඡන්ද වටය</button>`;
+          }
+        }
+
+        contentEl.innerHTML = detailHtml;
+        renderPlayers();
+        updateStatus();
+        document.getElementById('resultModal').classList.add('open');
+
+        const nextVoteBtn = document.getElementById('btnNextVote');
+        if (nextVoteBtn) {
+          nextVoteBtn.addEventListener('click', () => {
+            sfxClick();
+            document.getElementById('resultModal').classList.remove('open');
+            // Immediate clean reset — no 600,000ms bug!
+            votes = {};
+            const alive = getAliveIndices();
+            currentVoterOrder = [...alive];
+            currentVoterPos = 0;
+            document.getElementById('voteModal').classList.add('open');
+            showVoterShield();
+          });
+        }
+
+        const playAgainBtn = document.getElementById('btnPlayAgain');
+        if (playAgainBtn) {
+          playAgainBtn.addEventListener('click', () => {
+            document.getElementById('resultModal').classList.remove('open');
+            startRound(true);
+            showToast(`වටය ${roundNumber} ආරම්භ විය! 🐾`);
+          });
+        }
+      }
+
+      // ============================================================
+      // Header Actions
+      // ============================================================
+      document.getElementById('soundToggle').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById('soundLbl').textContent = soundEnabled ? 'ON' : 'OFF';
+        showToast(soundEnabled ? '🔊 ශබ්දය ON' : '🔇 ශබ්දය OFF');
+      });
+
+      document.getElementById('menuBtn').addEventListener('click', () => {
+        window.location.href = 'index.html';
+      });
+
+      document.getElementById('homeBtn').addEventListener('click', () => {
+        if (document.getElementById('step1').style.display !== 'none') {
+          showToast('ඔබ දැනටමත් මුල් පිටුවේ සිටී');
+          return;
+        }
+        askConfirm('🏠 හෝම් පිටුවට යන්නද?', 'දැනට පවතින ක්‍රීඩා ප්‍රගතිය රීසෙට් වී මුල් සැකසුම් පිටුවට යනු ඇත.', () => {
+          document.getElementById('step3').style.display = 'none';
+          document.getElementById('step2').style.display = 'none';
+          document.getElementById('step1').style.display = 'block';
+          document.getElementById('popup').classList.remove('open');
+          document.getElementById('voteModal').classList.remove('open');
+          document.getElementById('resultModal').classList.remove('open');
+          gameOver = false;
+          showToast('මුල් පිටුවට පැමිණියා');
+        });
+      });
+
+      // Dynamic copyright year
+      const yr = String(new Date().getFullYear());
+      document.getElementById('year-display').textContent = yr;
+      document.getElementById('copy-year').textContent = yr;
+    })();
+  </script>
+</body>
+</html>
